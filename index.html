@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1769e0">
+  <meta name="description" content="VANSH App Store — discover apps, games and useful tools.">
+  <title>VANSH App Store</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="VANSH App Store home">
+    <span class="brand-icon">V</span>
+    <span><strong>VANSH</strong><small>APP STORE</small></span>
+  </a>
+  <button class="install-btn" id="installBtn" hidden>Install App</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">DISCOVER • EXPLORE • ENJOY</span>
+      <h1>Your apps.<br><span>Your world.</span></h1>
+      <p>Find useful apps, exciting games and tools — all in one place.</p>
+      <a class="primary-btn" href="#discover">Explore apps <span>→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="phone">
+        <div class="phone-speaker"></div>
+        <div class="phone-screen">
+          <div class="mini-logo">V</div><div class="mini-line wide"></div><div class="mini-line"></div>
+          <div class="mini-grid"><i>🎮</i><i>🎵</i><i>📷</i><i>🛠️</i></div>
+          <div class="mini-card"></div><div class="mini-card short"></div>
+        </div>
+      </div>
+      <span class="float-icon f1">✦</span><span class="float-icon f2">＋</span>
+    </div>
+  </section>
+
+  <section class="search-area" id="discover">
+    <div><span class="eyebrow blue">VANSH COLLECTION</span><h2>Discover apps</h2></div>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search apps and games…" autocomplete="off"></label>
+  </section>
+
+  <nav class="filters" aria-label="App categories">
+    <button class="filter active" data-category="All">All</button>
+    <button class="filter" data-category="Games">🎮 Games</button>
+    <button class="filter" data-category="Photo">📷 Photo</button>
+    <button class="filter" data-category="Music">🎵 Music</button>
+    <button class="filter" data-category="Tools">🛠️ Tools</button>
+    <button class="filter" data-category="Learning">📚 Learning</button>
+  </nav>
+
+  <section class="app-section">
+    <div class="section-heading"><div><span class="eyebrow blue">HANDPICKED FOR YOU</span><h2>Popular picks</h2></div><span class="count" id="resultCount">6 apps</span></div>
+    <div class="app-grid" id="appGrid">
+      <article class="app-card" data-name="Puzzle Quest" data-category="Games" data-description="A fun brain-teasing puzzle game.">
+        <div class="app-icon purple">🧩</div><div class="app-info"><span class="category">GAMES</span><h3>Puzzle Quest</h3><p>A fun brain-teasing puzzle game.</p><div class="card-bottom"><span class="rating">★ 4.7</span><button class="details-btn" data-app="Puzzle Quest">Details</button></div></div>
+      </article>
+      <article class="app-card" data-name="Photo Editor" data-category="Photo" data-description="Simple tools to edit your photos.">
+        <div class="app-icon pink">📸</div><div class="app-info"><span class="category">PHOTO</span><h3>Photo Editor</h3><p>Simple tools to edit your photos.</p><div class="card-bottom"><span class="rating">★ 4.6</span><button class="details-btn" data-app="Photo Editor">Details</button></div></div>
+      </article>
+      <article class="app-card" data-name="Music Player" data-category="Music" data-description="Keep your favourite music organised.">
+        <div class="app-icon orange">🎧</div><div class="app-info"><span class="category">MUSIC</span><h3>Music Player</h3><p>Keep your favourite music organised.</p><div class="card-bottom"><span class="rating">★ 4.5</span><button class="details-btn" data-app="Music Player">Details</button></div></div>
+      </article>
+      <article class="app-card" data-name="Daily Tools" data-category="Tools" data-description="Handy everyday utilities in one place.">
+        <div class="app-icon blue">🧰</div><div class="app-info"><span class="category">TOOLS</span><h3>Daily Tools</h3><p>Handy everyday utilities in one place.</p><div class="card-bottom"><span class="rating">★ 4.8</span><button class="details-btn" data-app="Daily Tools">Details</button></div></div>
+      </article>
+      <article class="app-card" data-name="Study Buddy" data-category="Learning" data-description="A simple place for learning resources.">
+        <div class="app-icon green">📖</div><div class="app-info"><span class="category">LEARNING</span><h3>Study Buddy</h3><p>A simple place for learning resources.</p><div class="card-bottom"><span class="rating">★ 4.9</span><button class="details-btn" data-app="Study Buddy">Details</button></div></div>
+      </article>
+      <article class="app-card" data-name="Arcade Rush" data-category="Games" data-description="Explore a collection of casual games.">
+        <div class="app-icon cyan">🕹️</div><div class="app-info"><span class="category">GAMES</span><h3>Arcade Rush</h3><p>Explore a collection of casual games.</p><div class="card-bottom"><span class="rating">★ 4.4</span><button class="details-btn" data-app="Arcade Rush">Details</button></div></div>
+      </article>
+    </div>
+    <p class="empty-state" id="emptyState" hidden>No apps found. Try another search.</p>
+  </section>
+
+  <section class="submit-banner">
+    <div><span class="eyebrow">GROW WITH VANSH</span><h2>Have an app to share?</h2><p>Only list apps you own or have permission to distribute. Add verified download links before publishing.</p></div>
+    <a class="secondary-btn" href="mailto:hello@vanshappstore.example?subject=App%20listing%20request">Contact us</a>
+  </section>
+</main>
+
+<footer><div class="footer-brand">VANSH App Store</div><p>Discover responsibly. Download only from trusted, official sources.</p><small>© <span id="year"></span> VANSH App Store</small></footer>
+
+<dialog id="appDialog">
+  <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
+  <div class="dialog-icon">📱</div><span class="eyebrow blue">APP DETAILS</span>
+  <h2 id="dialogTitle">App name</h2><p id="dialogDescription"></p>
+  <p class="notice">Demo listing: add a verified official download link before making this app available.</p>
+  <button class="primary-btn full" id="dialogOk">Got it</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

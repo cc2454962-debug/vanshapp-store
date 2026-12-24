@@ -1,301 +1,136 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152f">
+<meta name="theme-color" content="#1264e8">
 <title>VANSH APP STORE</title>
 <style>
-:root{--bg:#071329;--panel:#101f3d;--panel2:#14284c;--text:#f3f7ff;--muted:#a9bad7;--blue:#2787ff;--cyan:#49d7ff;--line:#24436f;--shadow:0 12px 32px #0005}
-body.light{--bg:#eef4ff;--panel:#fff;--panel2:#e4edff;--text:#10213f;--muted:#536987;--line:#c7d7f2;--shadow:0 12px 28px #24436f18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0,#123a76 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;transition:.2s}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
-.wrap{width:min(1120px,100% - 28px);margin:auto}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#3ba7ff,#174de0);box-shadow:0 0 22px #168bff77;font-weight:950;font-size:25px;color:white}.brand b{display:block;letter-spacing:1.5px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
-.nav-actions{display:flex;gap:8px}.round{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;width:42px;height:42px;font-size:18px}
-.hero{margin:24px auto 18px;padding:clamp(22px,5vw,48px);border:1px solid #287eea;border-radius:26px;background:linear-gradient(120deg,#0d2d65ed,#101d3bea 60%,#142d55);box-shadow:0 0 35px #087bff26;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;overflow:hidden;min-height:255px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:#71c8ff;font-weight:800}.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.02;margin:12px 0}.hero h1 span{color:#63bdff}.hero p{color:#d1e2ff;max-width:470px;line-height:1.6}.hero-art{justify-self:center;font-size:105px;filter:drop-shadow(0 0 24px #269bff);transform:rotate(-8deg)}
-.primary,.secondary,.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 17px;font-weight:800}.primary{background:linear-gradient(100deg,#1478f8,#22b5ff);color:white;box-shadow:0 8px 22px #087bff55}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.searchrow{display:flex;gap:12px;align-items:center;margin:22px 0 14px}.searchbox{display:flex;align-items:center;gap:10px;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:0 15px}.searchbox input{width:100%;height:49px;border:0;outline:0;background:transparent;color:var(--text)}.searchbox input::placeholder{color:var(--muted)}
-.section{margin:30px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}.section h2{font-size:22px;margin:4px 0}.sub{color:var(--muted);font-size:13px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:999px;font-size:13px}.chip.active{background:#176ee8;color:white;border-color:#369aff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);min-width:0}.app-top{display:flex;align-items:center;gap:12px}.app-icon{width:58px;height:58px;flex:0 0 58px;border-radius:17px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#224f91,#172746);border:1px solid #4b8fe0}.app-icon.pink{background:linear-gradient(145deg,#a13c8c,#45265e)}.app-icon.green{background:linear-gradient(145deg,#168d75,#174c59)}.app-icon.orange{background:linear-gradient(145deg,#db7431,#713b38)}.app-icon.purple{background:linear-gradient(145deg,#7954ce,#342a69)}.app-icon.gold{background:linear-gradient(145deg,#b9872b,#5c4321)}
-.app-title{font-weight:850;font-size:16px}.meta{font-size:11px;color:var(--muted);margin-top:3px}.desc{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px;margin:12px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:10px;color:#8bcaff;background:#15365f;padding:4px 8px;border-radius:20px}.card-actions{display:flex;gap:7px;margin-top:13px}.play{flex:1;background:#176fe9;color:white;padding:10px 8px;font-size:12px}.heart{width:40px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:18px}.heart.on{color:#ff5681}.empty{display:none;text-align:center;color:var(--muted);padding:30px;background:var(--panel);border-radius:16px}
-.history-list{display:flex;flex-wrap:wrap;gap:8px}.history-item{background:var(--panel);border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:12px;color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0 35px;color:var(--muted);font-size:12px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#142b50;color:white;padding:12px 17px;border-radius:12px;z-index:10;box-shadow:var(--shadow);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0}.hero-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.app-icon{width:48px;height:48px;flex-basis:48px;font-size:25px}.app-title{font-size:14px}.searchrow{margin-top:17px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.brand b{font-size:16px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#14213d}
+header{background:linear-gradient(120deg,#0754d9,#168bff);color:white;padding:23px 16px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0}
+.search{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;font-size:16px}
+nav{display:flex;gap:9px;overflow:auto;padding:15px}
+nav button,.theme{border:0;padding:11px 15px;border-radius:20px;background:#e4edff;color:#1254bd;white-space:nowrap}
+main{padding:12px}
+.heading{display:flex;justify-content:space-between;align-items:center}
+.heading h2{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;padding:13px;border-radius:17px;box-shadow:0 3px 13px #162d5010}
+.appicon{height:65px;width:65px;border-radius:16px;display:grid;place-items:center;font-size:32px;background:#e9f1ff}
+.card h3{font-size:16px;margin:10px 0 5px}
+.card p{font-size:12px;color:#68758b;min-height:28px}
+.download{display:block;text-align:center;text-decoration:none;background:#1264e8;color:white;padding:10px;border-radius:10px;font-size:13px;font-weight:bold}
+.heart{border:0;background:none;font-size:22px;float:right}
+.small{font-size:12px;color:#718096}
+footer{text-align:center;padding:25px;color:#728096}
+body.dark{background:#101827;color:#f2f5fa}
+body.dark .card{background:#1c293c}
+body.dark .card p,body.dark .small{color:#b6c2d4}
+body.dark nav button{background:#263a59;color:white}
+body.dark .search{background:#1c293c;color:white}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
- <a class="brand" href="#"><span class="logo">V</span><span><b>VANSH</b><small>APP STORE</small></span></a>
- <div class="nav-actions"><button class="round" id="favJump" title="पसंदीदा ऐप">♥</button><button class="round" id="themeBtn" title="डार्क/लाइट मोड">☀</button></div>
-</div></header>
-<main class="wrap">
- <section class="hero"><div><span class="eyebrow">WELCOME TO VANSH</span><h1>आपके ऐप्स।<br><span>आपकी दुनिया।</span></h1><p>नए ऐप खोजें, पसंदीदा गेम देखें और भरोसेमंद आधिकारिक डाउनलोड पेज तक पहुँचें।</p><a class="primary" href="#apps">ऐप्स देखें <span>→</span></a></div><div class="hero-art">📱</div></section>
- <div class="searchrow"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="ऐप या गेम खोजें..." aria-label="ऐप खोजें"></label><button class="round" id="clearSearch" title="खोज साफ करें">×</button></div>
- <nav class="chips" id="categories"><button class="chip active" data-cat="सभी">सभी ऐप</button><button class="chip" data-cat="गेम्स">🎮 गेम्स</button><button class="chip" data-cat="फोटो">📷 फोटो</button><button class="chip" data-cat="सोशल">💬 सोशल</button><button class="chip" data-cat="म्यूजिक">🎵 म्यूजिक</button><button class="chip" data-cat="टूल्स">🛠️ टूल्स</button><button class="chip" data-cat="शिक्षा">📚 शिक्षा</button></nav>
- <section class="section" id="apps"><div class="section-head"><div><span class="eyebrow">FRESH & POPULAR</span><h2>🔥 ट्रेंडिंग ऐप्स</h2><div class="sub">लोकप्रिय ऐप्स और नए सुझाव</div></div></div><div class="grid" id="trending"></div></section>
- <section class="section"><div class="section-head"><div><span class="eyebrow">GAMING ZONE</span><h2>⭐ लोकप्रिय गेम्स</h2></div></div><div class="grid" id="games"></div></section>
- <section class="section"><div class="section-head"><div><span class="eyebrow">JUST ADDED</span><h2>🆕 नए ऐप्स</h2></div></div><div class="grid" id="newApps"></div></section>
- <section class="section" id="favorites"><div class="section-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>❤️ पसंदीदा ऐप</h2></div><span class="sub" id="favCount">0 ऐप</span></div><div class="grid" id="favGrid"></div><div class="empty" id="favEmpty">अभी कोई पसंदीदा ऐप नहीं है। ऐप कार्ड पर ♥ दबाएँ।</div></section>
- <section class="section"><div class="section-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>📥 डाउनलोड हिस्ट्री</h2></div><button class="chip" id="clearHistory">हिस्ट्री साफ करें</button></div><div class="history-list" id="history"><span class="sub">अभी कोई डाउनलोड लिंक नहीं खोला गया।</span></div></section>
- <div class="empty" id="noResults">कोई ऐप नहीं मिला। दूसरा नाम खोजें।</div>
- <section class="section card"><span class="eyebrow">VANSH APP STORE</span><h2>सुरक्षित डाउनलोड करें 🔒</h2><p class="sub">डाउनलोड बटन ऐप के आधिकारिक स्टोर/वेबसाइट पर ले जाते हैं। इंस्टॉल करने से पहले डेवलपर और ऐप का नाम जाँचें। यह वेबसाइट ऐप फाइलें खुद होस्ट नहीं करती।</p></section>
-</main>
-<footer><div class="wrap"><strong>VANSH APP STORE</strong><p>Discover • Explore • Enjoy</p><span>© <span id="year"></span> VANSH. सभी अधिकार सुरक्षित।</span></div></footer>
-<div class="toast" id="toast"></div>
-<script>
-const apps=[
-{id:"instagram",name:"Instagram",cat:"सोशल",emoji:"📸",tone:"pink",desc:"फोटो, वीडियो और दोस्तों से जुड़ें।",badge:"ट्रेंडिंग",url:"https://play.google.com/store/apps/details?id=com.instagram.android",kind:"app"},
-{id:"whatsapp",name:"WhatsApp",cat:"सोशल",emoji:"💬",tone:"green",desc:"मैसेज और कॉल के लिए लोकप्रिय ऐप।",badge:"लोकप्रिय",url:"https://play.google.com/store/apps/details?id=com.whatsapp",kind:"app"},
-{id:"youtube",name:"YouTube",cat:"म्यूजिक",emoji:"▶️",tone:"orange",desc:"वीडियो देखें और चैनल खोजें।",badge:"ट्रेंडिंग",url:"https://play.google.com/store/apps/details?id=com.google.android.youtube",kind:"app"},
-{id:"spotify",name:"Spotify",cat:"म्यूजिक",emoji:"🎵",tone:"green",desc:"म्यूजिक और पॉडकास्ट सुनें।",badge:"लोकप्रिय",url:"https://play.google.com/store/apps/details?id=com.spotify.music",kind:"app"},
-{id:"freefiremax",name:"Free Fire MAX",cat:"गेम्स",emoji:"🔥",tone:"orange",desc:"Garena के गेम का Google Play पेज देखें।",badge:"टॉप गेम",url:"https://play.google.com/store/apps/details?id=com.dts.freefiremax",kind:"game"},
-{id:"roblox",name:"Roblox",cat:"गेम्स",emoji:"🧱",tone:"purple",desc:"अलग-अलग तरह के गेम अनुभव खोजें।",badge:"टॉप गेम",url:"https://play.google.com/store/apps/details?id=com.roblox.client",kind:"game"},
-{id:"subway",name:"Subway Surfers",cat:"गेम्स",emoji:"🏃",tone:"gold",desc:"तेज़ रफ्तार रनिंग गेम।",badge:"लोकप्रिय",url:"https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf",kind:"game"},
-{id:"snapseed",name:"Snapseed",cat:"फोटो",emoji:"🖼️",tone:"purple",desc:"फोटो एडिटिंग के उपयोगी टूल।",badge:"नया सुझाव",url:"https://play.google.com/store/apps/details?id=com.niksoftware.snapseed",kind:"app"},
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152f">
-<title>VANSH APP STORE</title>
-<style>
-:root{--bg:#071329;--panel:#101f3d;--panel2:#14284c;--text:#f3f7ff;--muted:#a9bad7;--blue:#2787ff;--cyan:#49d7ff;--line:#24436f;--shadow:0 12px 32px #0005}
-body.light{--bg:#eef4ff;--panel:#fff;--panel2:#e4edff;--text:#10213f;--muted:#536987;--line:#c7d7f2;--shadow:0 12px 28px #24436f18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0,#123a76 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;transition:.2s}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
-.wrap{width:min(1120px,100% - 28px);margin:auto}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#3ba7ff,#174de0);box-shadow:0 0 22px #168bff77;font-weight:950;font-size:25px;color:white}.brand b{display:block;letter-spacing:1.5px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px}
-.nav-actions{display:flex;gap:8px}.round{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;width:42px;height:42px;font-size:18px}
-.hero{margin:24px auto 18px;padding:clamp(22px,5vw,48px);border:1px solid #287eea;border-radius:26px;background:linear-gradient(120deg,#0d2d65ed,#101d3bea 60%,#142d55);box-shadow:0 0 35px #087bff26;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;overflow:hidden;min-height:255px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:#71c8ff;font-weight:800}.hero h1{font-size:clamp(34px,7vw,60px);line-height:1.02;margin:12px 0}.hero h1 span{color:#63bdff}.hero p{color:#d1e2ff;max-width:470px;line-height:1.6}.hero-art{justify-self:center;font-size:105px;filter:drop-shadow(0 0 24px #269bff);transform:rotate(-8deg)}
-.primary,.secondary,.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 17px;font-weight:800}.primary{background:linear-gradient(100deg,#1478f8,#22b5ff);color:white;box-shadow:0 8px 22px #087bff55}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.searchrow{display:flex;gap:12px;align-items:center;margin:22px 0 14px}.searchbox{display:flex;align-items:center;gap:10px;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:0 15px}.searchbox input{width:100%;height:49px;border:0;outline:0;background:transparent;color:var(--text)}.searchbox input::placeholder{color:var(--muted)}
-.section{margin:30px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}.section h2{font-size:22px;margin:4px 0}.sub{color:var(--muted);font-size:13px}.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:999px;font-size:13px}.chip.active{background:#176ee8;color:white;border-color:#369aff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);min-width:0}.app-top{display:flex;align-items:center;gap:12px}.app-icon{width:58px;height:58px;flex:0 0 58px;border-radius:17px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#224f91,#172746);border:1px solid #4b8fe0}.app-icon.pink{background:linear-gradient(145deg,#a13c8c,#45265e)}.app-icon.green{background:linear-gradient(145deg,#168d75,#174c59)}.app-icon.orange{background:linear-gradient(145deg,#db7431,#713b38)}.app-icon.purple{background:linear-gradient(145deg,#7954ce,#342a69)}.app-icon.gold{background:linear-gradient(145deg,#b9872b,#5c4321)}
-.app-title{font-weight:850;font-size:16px}.meta{font-size:11px;color:var(--muted);margin-top:3px}.desc{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px;margin:12px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:10px;color:#8bcaff;background:#15365f;padding:4px 8px;border-radius:20px}.card-actions{display:flex;gap:7px;margin-top:13px}.play{flex:1;background:#176fe9;color:white;padding:10px 8px;font-size:12px}.heart{width:40px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:18px}.heart.on{color:#ff5681}.details{width:40px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:16px}
-.empty{display:none;text-align:center;color:var(--muted);padding:30px;background:var(--panel);border-radius:16px}
-.history-list{display:flex;flex-wrap:wrap;gap:8px}.history-item{background:var(--panel);border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-size:12px;color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0 35px;color:var(--muted);font-size:12px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#142b50;color:white;padding:12px 17px;border-radius:12px;z-index:10;box-shadow:var(--shadow);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.show{display:flex}.modal-box{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);max-height:85vh;overflow:auto}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:20px}.preview-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.preview{min-height:100px;border-radius:13px;background:linear-gradient(145deg,#1c4d89,#15213e);display:grid;place-items:center;font-size:36px;border:1px solid var(--line)}.detail-copy{color:var(--muted);font-size:13px;line-height:1.65}
-@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0}.hero-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.app-icon{width:48px;height:48px;flex-basis:48px;font-size:25px}.app-title{font-size:14px}.searchrow{margin-top:17px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.brand b{font-size:16px}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
- <a class="brand" href="#"><span class="logo">V</span><span><b>VANSH</b><small>APP STORE</small></span></a>
- <div class="nav-actions"><button class="round" id="favJump" title="पसंदीदा ऐप">♥</button><button class="round" id="historyJump" title="डाउनलोड हिस्ट्री">↓</button><button class="round" id="themeBtn" title="डार्क/लाइट मोड">☀</button></div>
-</div></header>
-<main class="wrap">
- <section class="hero"><div><span class="eyebrow">WELCOME TO VANSH</span><h1>आपके ऐप्स।<br><span>आपकी दुनिया।</span></h1><p>HappyMod जैसी ऐप-खोज शैली में ऐप्स और गेम खोजें — डाउनलोड के लिए सुरक्षित आधिकारिक स्टोर पेज खोलें।</p><a class="primary" href="#apps">ऐप्स देखें <span>→</span></a></div><div class="hero-art">📱</div></section>
- <div class="searchrow"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="ऐप या गेम खोजें..." aria-label="ऐप खोजें"></label><button class="round" id="clearSearch" title="खोज साफ करें">×</button></div>
- <nav class="chips" id="categories"><button class="chip active" data-cat="सभी">सभी ऐप</button><button class="chip" data-cat="गेम्स">🎮 गेम्स</button><button class="chip" data-cat="फोटो">📷 फोटो</button><button class="chip" data-cat="सोशल">💬 सोशल</button><button class="chip" data-cat="म्यूजिक">🎵 म्यूजिक</button><button class="chip" data-cat="टूल्स">🛠️ टूल्स</button><button class="chip" data-cat="शिक्षा">📚 शिक्षा</button></nav>
- <section class="section" id="apps"><div class="section-head"><div><span class="eyebrow">DISCOVER</span><h2>🧭 सभी ऐप्स एक्सप्लोर करें</h2><div class="sub">सर्च और कैटेगरी से अपना ऐप चुनें</div></div><span class="sub" id="appCount">0 ऐप</span></div><div class="grid" id="allApps"></div></section>
- <section class="section"><div class="section-head"><div><span class="eyebrow">FRESH & POPULAR</span><h2>🔥 ट्रेंडिंग ऐप्स</h2><div class="sub">लोकप्रिय ऐप्स और नए सुझाव</div></div></div><div class="grid" id="trending"></div></section>
- <section class="section"><div class="section-head"><div><span class="eyebrow">GAMING ZONE</span><h2>⭐ लोकप्रिय गेम्स</h2></div></div><div class="grid" id="games"></div></section>
- <section class="section"><div class="section-head"><div><span class="eyebrow">JUST ADDED</span><h2>🆕 नए ऐप्स</h2></div></div><div class="grid" id="newApps"></div></section>
- <section class="section" id="favorites"><div class="section-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>❤️ पसंदीदा ऐप</h2></div><span class="sub" id="favCount">0 ऐप</span></div><div class="grid" id="favGrid"></div><div class="empty" id="favEmpty">अभी कोई पसंदीदा ऐप नहीं है। ऐप कार्ड पर ♥ दबाएँ।</div></section>
- <section class="section" id="historySection"><div class="section-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>📥 डाउनलोड हिस्ट्री</h2></div><button class="chip" id="clearHistory">हिस्ट्री साफ करें</button></div><div class="history-list" id="history"></div></section>
- <div class="empty" id="noResults">कोई ऐप नहीं मिला। दूसरा नाम खोजें।</div>
- <section class="section card"><span class="eyebrow">VANSH APP STORE</span><h2>सुरक्षित डाउनलोड करें 🔒</h2><p class="sub">यह वेबसाइट ऐप फाइलें खुद होस्ट नहीं करती। डाउनलोड बटन आधिकारिक Google Play पेज खोलते हैं। अनजान मॉड APK, बदले हुए गेम क्लाइंट या संदिग्ध फाइलों से बचें। इंस्टॉल करने से पहले डेवलपर और ऐप का नाम जाँचें।</p></section>
-</main>
-<footer><div class="wrap"><strong>VANSH APP STORE</strong><p>Discover • Explore • Enjoy</p><span>© <span id="year"></span> VANSH. सभी अधिकार सुरक्षित।</span></div></footer>
-<div class="toast" id="toast"></div>
-<div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-top"><div><span class="eyebrow">APP INFORMATION</span><h2 id="modalTitle">ऐप जानकारी</h2></div><button class="modal-close" id="modalClose" aria-label="बंद करें">×</button></div><div id="modalContent"></div></div></div>
-<script>
-const apps=[
-{id:"instagram",name:"Instagram",cat:"सोशल",emoji:"📸",tone:"pink",desc:"फोटो, वीडियो और दोस्तों से जुड़ें।",badge:"ट्रेंडिंग",url:"https://play.google.com/store/apps/details?id=com.instagram.android",kind:"app",about:"फोटो और वीडियो शेयर करने, दोस्तों से जुड़ने और क्रिएटर्स का कंटेंट देखने का सोशल ऐप।"},
-{id:"whatsapp",name:"WhatsApp",cat:"सोशल",emoji:"💬",tone:"green",desc:"मैसेज और कॉल के लिए लोकप्रिय ऐप।",badge:"लोकप्रिय",url:"https://play.google.com/store/apps/details?id=com.whatsapp",kind:"app",about:"मैसेज, वॉइस कॉल और वीडियो कॉल के लिए मैसेजिंग ऐप।"},
-{id:"youtube",name:"YouTube",cat:"म्यूजिक",emoji:"▶️",tone:"orange",desc:"वीडियो देखें और चैनल खोजें।",badge:"ट्रेंडिंग",url:"https://play.google.com/store/apps/details?id=com.google.android.youtube",kind:"app",about:"वीडियो, चैनल, म्यूजिक और क्रिएटर कंटेंट देखने का प्लेटफॉर्म।"},
-{id:"spotify",name:"Spotify",cat:"म्यूजिक",emoji:"🎵",tone:"green",desc:"म्यूजिक और पॉडकास्ट सुनें।",badge:"लोकप्रिय",url:"https://play.google.com/store/apps/details?id=com.spotify.music",kind:"app",about:"गाने, एल्बम, प्लेलिस्ट और पॉडकास्ट सुनने की सेवा।"},
-{id:"freefiremax",name:"Free Fire MAX",cat:"गेम्स",emoji:"🔥",tone:"orange",desc:"Garena के गेम का Google Play पेज देखें।",badge:"टॉप गेम",url:"https://play.google.com/store/apps/details?id=com.dts.freefiremax",kind:"game",about:"Garena का मोबाइल बैटल-रॉयल गेम। उपलब्धता आपके डिवाइस और क्षेत्र पर निर्भर हो सकती है।"},
-{id:"roblox",name:"Roblox",cat:"गेम्स",emoji:"🧱",tone:"purple",desc:"अलग-अलग तरह के गेम अनुभव खोजें।",badge:"टॉप गेम",url:"https://play.google.com/store/apps/details?id=com.roblox.client",kind:"game",about:"यूज़र द्वारा बनाए गए कई तरह के गेम और डिजिटल अनुभव।"},
-{id:"subway",name:"Subway Surfers",cat:"गेम्स",emoji:"🏃",tone:"gold",desc:"तेज़ रफ्तार रनिंग गेम।",badge:"लोकप्रिय",url:"https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf",kind:"game",about:"रंगीन दुनिया में दौड़ने और बाधाओं से बचने वाला रनिंग गेम।"},
-{id:"snapseed",name:"Snapseed",cat:"फोटो",emoji:"🖼️",tone:"purple",desc:"फोटो एडिटिंग के उपयोगी टूल।",badge:"नया सुझाव",url:"https://play.google.com/store/apps/details?id=com.niksoftware.snapseed",kind:"app",about:"फोटो एडिट करने के लिए Google का फोटो एडिटर।"},
-{id:"maps",name:"Google Maps",cat:"टूल्स",emoji:"🗺️",tone:"green",desc:"जगहें और रास्ते खोजें।",badge:"उपयोगी",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps",kind:"app",about:"जगहें खोजने, नेविगेशन और रास्ते देखने का ऐप।"},
-{id:"duolingo",name:"Duolingo",cat:"शिक्षा",emoji:"📚",tone:"green",desc:"नई भाषा सीखने का अभ्यास करें।",badge:"नया सुझाव",url:"https://play.google.com/store/apps/details?id=com.duolingo",kind:"app",about:"छोटे अभ्यासों के ज़रिए भाषा सीखने का प्लेटफॉर्म।"}
-];
-const $=id=>document.getElementById(id);
-let category="सभी",query="";
-const get=key=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
-const set=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
-let favorites=get("vansh-favorites"),history=get("vansh-history");
-function card(a){const liked=favorites.includes(a.id);return `<article class="card"><div class="app-top"><div class="app-icon ${a.tone}">${a.emoji}</div><div><div class="app-title">${a.name}</div><div class="meta">${a.cat} • ${a.kind==="game"?"गेम":"ऐप"}</div></div></div><p class="desc">${a.desc}</p><div class="tags"><span class="tag">${a.badge}</span><span class="tag">आधिकारिक स्टोर</span></div><div class="card-actions"><a class="play" href="${a.url}" target="_blank" rel="noopener noreferrer" data-open="${a.id}">डाउनलोड / देखें ↗</a><button class="details" data-details="${a.id}" aria-label="ऐप जानकारी">ⓘ</button><button class="heart ${liked?"on":""}" data-fav="${a.id}" aria-label="पसंदीदा">${liked?"♥":"♡"}</button></div></article>`}
-function matches(a){return(category==="सभी"||a.cat===category)&&(`${a.name} ${a.cat} ${a.desc} ${a.about}`.toLowerCase().includes(query))}
-function render(){let visible=apps.filter(matches);let trending=visible.filter(a=>["instagram","whatsapp","youtube","spotify"].includes(a.id));let games=visible.filter(a=>a.kind==="game");let fresh=visible.filter(a=>["snapseed","maps","duolingo"].includes(a.id));$("allApps").innerHTML=visible.map(card).join("");$("trending").innerHTML=trending.map(card).join("");$("games").innerHTML=games.map(card).join("");$("newApps").innerHTML=fresh.map(card).join("");$("appCount").textContent=visible.length+" ऐप";let fav=apps.filter(a=>favorites.includes(a.id));$("favGrid").innerHTML=fav.map(card).join("");$("favEmpty").style.display=fav.length?"none":"block";$("favCount").textContent=fav.length+" ऐप";$("noResults").style.display=visible.length?"none":"block";renderHistory()}
-function renderHistory(){$("history").innerHTML=history.length?history.slice(0,12).map(x=>`<span class="history-item">${x.name} · ${x.date}</span>`).join(""):'<span class="sub">अभी कोई डाउनलोड लिंक नहीं खोला गया।</span>'}
-function showDetails(id){const a=apps.find(x=>x.id===id);if(!a)return;$("modalTitle").textContent=a.name;$("modalContent").innerHTML=`<div class="app-top"><div class="app-icon ${a.tone}" style="width:66px;height:66px;font-size:34px">${a.emoji}</div><div><b>${a.cat} • ${a.kind==="game"?"गेम":"ऐप"}</b><div class="meta">${a.badge} · आधिकारिक स्टोर</div></div></div><div class="preview-strip"><div class="preview">${a.emoji}</div><div class="preview">✨</div><div class="preview">${a.kind==="game"?"🎮":"📱"}</div></div><p class="detail-copy">${a.about}</p><p class="detail-copy">डाउनलोड करने से पहले Google Play पर डेवलपर, रेटिंग, अनुमतियाँ और डिवाइस अनुकूलता जाँचें।</p><a class="primary" style="width:100%" href="${a.url}" target="_blank" rel="noopener noreferrer" data-open="${a.id}">आधिकारिक डाउनलोड पेज खोलें ↗</a>`;$("appModal").classList.add("show")}
-$("search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();render()});
-$("clearSearch").onclick=()=>{$("search").value="";query="";render()};
-$("categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));render()});
-document.addEventListener("click",e=>{let f=e.target.closest("[data-fav]");if(f){let id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];set("vansh-favorites",favorites);render();toast(favorites.includes(id)?"पसंदीदा में जोड़ दिया ❤️":"पसंदीदा से हटा दिया")}
-let d=e.target.closest("[data-details]");if(d)showDetails(d.dataset.details);
-let link=e.target.closest("[data-open]");if(link){let a=apps.find(x=>x.id===link.dataset.open);if(a){history=[{id:a.id,name:a.name,date:new Date().toLocaleDateString("hi-IN")},...history.filter(x=>x.id!==a.id)].slice(0,20);set("vansh-history",history);renderHistory()}}});
-$("favJump").onclick=()=>$("favorites").scrollIntoView({behavior:"smooth"});
-$("historyJump").onclick=()=>$("historySection").scrollIntoView({behavior:"smooth"});
-$("modalClose").onclick=()=>$("appModal").classList.remove("show");
-$("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))$("appModal").classList.remove("show")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("appModal").classList.remove("show")});
-$("clearHistory").onclick=()=>{history=[];set("vansh-history",history);renderHistory();toast("डाउनलोड हिस्ट्री साफ हो गई")};
-$("themeBtn").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("vansh-theme",document.body.classList.contains("light")?"light":"dark");$("themeBtn").textContent=document.body.classList.contains("light")?"🌙":"☀"};
-if(localStorage.getItem("vansh-theme")==="light"){document.body.classList.add("light");$("themeBtn").textContent="🌙"}
-let toastTimer;function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1900)}
-$("year").textContent=new Date().getFullYear();render();
-</script>
-</body>
-</html>{id:"maps",name:"Google Maps",cat:"टूल्स",emoji:"🗺️",tone:"green",desc:"जगहें और रास्ते खोजें।",badge:"उपयोगी",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps",kind:"app"},
-{id:"duolingo",name:"Duolingo",cat:"शिक्षा",emoji:"📚",tone:"green",desc:"नई भाषा सीखने का अभ्यास करें।",badge:"नया सुझाव",url:"https://play.google.com/store/apps/details?id=com.duolingo",kind:"app"}
-];
-const $=id=>document.getElementById(id);
-let category="सभी", query="";
-const get=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
-const set=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
-let favorites=get("vansh-favorites"),history=get("vansh-history");
-function card(a){const liked=favorites.includes(a.id);return `<article class="card"><div class="app-top"><div class="app-icon ${a.tone}">${a.emoji}</div><div><div class="app-title">${a.name}</div><div class="meta">${a.cat} • ${a.kind==="game"?"गेम":"ऐप"}</div></div></div><p class="desc">${a.desc}</p><div class="tags"><span class="tag">${a.badge}</span><span class="tag">Google Play</span></div><div class="card-actions"><a class="play" href="${a.url}" target="_blank" rel="noopener noreferrer" data-open="${a.id}">डाउनलोड / देखें ↗</a><button class="heart ${liked?"on":""}" data-fav="${a.id}" aria-label="पसंदीदा">${liked?"♥":"♡"}</button></div></article>`}
-function matches(a){return (category==="सभी"||a.cat===category)&&(`${a.name} ${a.cat} ${a.desc}`.toLowerCase().includes(query))}
-function render(){let visible=apps.filter(matches);let trending=visible.filter(a=>["instagram","whatsapp","youtube","spotify"].includes(a.id));let games=visible.filter(a=>a.kind==="game");let fresh=visible.filter(a=>["snapseed","maps","duolingo"].includes(a.id));$("trending").innerHTML=trending.map(card).join("");$("games").innerHTML=games.map(card).join("");$("newApps").innerHTML=fresh.map(card).join("");let fav=apps.filter(a=>favorites.includes(a.id));$("favGrid").innerHTML=fav.map(card).join("");$("favEmpty").style.display=fav.length?"none":"block";$("favCount").textContent=fav.length+" ऐप";$("noResults").style.display=visible.length?"none":"block";$("resultCount")?.remove?.();renderHistory()}
-function renderHistory(){$("history").innerHTML=history.length?history.slice(0,12).map(x=>`<span class="history-item">${x.name} · ${x.date}</span>`).join(""):'<span class="sub">अभी कोई डाउनलोड लिंक नहीं खोला गया।</span>'}
-$("search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();render()});
-$("clearSearch").onclick=()=>{$("search").value="";query="";render()};
-$("categories").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));render()});
-document.addEventListener("click",e=>{let f=e.target.closest("[data-fav]");if(f){let id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];set("vansh-favorites",favorites);render();toast(favorites.includes(id)?"पसंदीदा में जोड़ दिया ❤️":"पसंदीदा से हटा दिया");}
-let link=e.target.closest("[data-open]");if(link){let a=apps.find(x=>x.id===link.dataset.open);if(a){history=[{id:a.id,name:a.name,date:new Date().toLocaleDateString("hi-IN")},...history.filter(x=>x.id!==a.id)].slice(0,20);set("vansh-history",history);renderHistory();}}});
-$("favJump").onclick=()=>$("favorites").scrollIntoView({behavior:"smooth"});
-$("clearHistory").onclick=()=>{history=[];set("vansh-history",history);renderHistory();toast("डाउनलोड हिस्ट्री साफ हो गई")};
-$("themeBtn").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("vansh-theme",document.body.classList.contains("light")?"light":"dark");$("themeBtn").textContent=document.body.classList.contains("light")?"🌙":"☀"};
-if(localStorage.getItem("vansh-theme")==="light"){document.body.classList.add("light");$("themeBtn").textContent="🌙"}
-let toastTimer;function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1900)}
-$("year").textContent=new Date().getFullYear();render();
-</script>
-</body>
-</html><!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1769e0">
-  <meta name="description" content="VANSH App Store — discover apps, games and useful tools.">
-  <title>VANSH App Store</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="#" aria-label="VANSH App Store home">
-    <span class="brand-icon">V</span>
-    <span><strong>VANSH</strong><small>APP STORE</small></span>
-  </a>
-  <button class="install-btn" id="installBtn" hidden>Install App</button>
+<header>
+<h1>⚡ VANSH APP STORE</h1>
+<p>Apps & Games की दुनिया में आपका स्वागत है!</p>
+<input class="search" id="search" placeholder="🔍 Search Apps & Games..." oninput="render()">
 </header>
 
+<nav>
+<button onclick="setCategory('All')">All Apps</button>
+<button onclick="setCategory('Apps')">📱 Apps</button>
+<button onclick="setCategory('Games')">🎮 Games</button>
+<button onclick="setCategory('Trending')">🔥 Trending</button>
+<button onclick="setCategory('Favorites')">❤️ Favorites</button>
+<button onclick="setCategory('History')">📥 History</button>
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+</nav>
+
 <main>
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">DISCOVER • EXPLORE • ENJOY</span>
-      <h1>Your apps.<br><span>Your world.</span></h1>
-      <p>Find useful apps, exciting games and tools — all in one place.</p>
-      <a class="primary-btn" href="#discover">Explore apps <span>→</span></a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="phone">
-        <div class="phone-speaker"></div>
-        <div class="phone-screen">
-          <div class="mini-logo">V</div><div class="mini-line wide"></div><div class="mini-line"></div>
-          <div class="mini-grid"><i>🎮</i><i>🎵</i><i>📷</i><i>🛠️</i></div>
-          <div class="mini-card"></div><div class="mini-card short"></div>
-        </div>
-      </div>
-      <span class="float-icon f1">✦</span><span class="float-icon f2">＋</span>
-    </div>
-  </section>
-
-  <section class="search-area" id="discover">
-    <div><span class="eyebrow blue">VANSH COLLECTION</span><h2>Discover apps</h2></div>
-    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search apps and games…" autocomplete="off"></label>
-  </section>
-
-  <nav class="filters" aria-label="App categories">
-    <button class="filter active" data-category="All">All</button>
-    <button class="filter" data-category="Games">🎮 Games</button>
-    <button class="filter" data-category="Photo">📷 Photo</button>
-    <button class="filter" data-category="Music">🎵 Music</button>
-    <button class="filter" data-category="Tools">🛠️ Tools</button>
-    <button class="filter" data-category="Learning">📚 Learning</button>
-  </nav>
-
-  <section class="app-section">
-    <div class="section-heading"><div><span class="eyebrow blue">HANDPICKED FOR YOU</span><h2>Popular picks</h2></div><span class="count" id="resultCount">6 apps</span></div>
-  </div>
-<article class="app-card" data-name="Free Fire" data-category="Games">
-  <div class="app-icon orange">🎮</div>
-  <h3>Free Fire</h3>
-  <p>बैटल रॉयल गेम</p>
-  <a href="https://play.google.com/store/apps/details?id=com.dts.freefireth"
-     target="_blank" class="primary-btn">
-    डाउनलोड करें
-  </a>
-</article>
-<div class="app-grid" id="appGrid">
-      <article class="app-card" data-name="Puzzle Quest" data-category="Games" data-description="A fun brain-teasing puzzle game.">
-        <div class="app-icon purple">🧩</div><div class="app-info"><span class="category">GAMES</span><h3>Puzzle Quest</h3><p>A fun brain-teasing puzzle game.</p><div class="card-bottom"><span class="rating">★ 4.7</span><button class="details-btn" data-app="Puzzle Quest">Details</button></div></div>
-      </article>
-      <article class="app-card" data-name="Photo Editor" data-category="Photo" data-description="Simple tools to edit your photos.">
-        <div class="app-icon pink">📸</div><div class="app-info"><span class="category">PHOTO</span><h3>Photo Editor</h3><p>Simple tools to edit your photos.</p><div class="card-bottom"><span class="rating">★ 4.6</span><button class="details-btn" data-app="Photo Editor">Details</button></div></div>
-      </article>
-      <article class="app-card" data-name="Music Player" data-category="Music" data-description="Keep your favourite music organised.">
-        <div class="app-icon orange">🎧</div><div class="app-info"><span class="category">MUSIC</span><h3>Music Player</h3><p>Keep your favourite music organised.</p><div class="card-bottom"><span class="rating">★ 4.5</span><button class="details-btn" data-app="Music Player">Details</button></div></div>
-      </article>
-      <article class="app-card" data-name="Daily Tools" data-category="Tools" data-description="Handy everyday utilities in one place.">
-        <div class="app-icon blue">🧰</div><div class="app-info"><span class="category">TOOLS</span><h3>Daily Tools</h3><p>Handy everyday utilities in one place.</p><div class="card-bottom"><span class="rating">★ 4.8</span><button class="details-btn" data-app="Daily Tools">Details</button></div></div>
-      </article>
-      <article class="app-card" data-name="Study Buddy" data-category="Learning" data-description="A simple place for learning resources.">
-        <div class="app-icon green">📖</div><div class="app-info"><span class="category">LEARNING</span><h3>Study Buddy</h3><p>A simple place for learning resources.</p><div class="card-bottom"><span class="rating">★ 4.9</span><button class="details-btn" data-app="Study Buddy">Details</button></div></div>
-      </article>
-      <article class="app-card" data-name="Arcade Rush" data-category="Games" data-description="Explore a collection of casual games.">
-        <div class="app-icon cyan">🕹️</div><div class="app-info"><span class="category">GAMES</span><h3>Arcade Rush</h3><p>Explore a collection of casual games.</p><div class="card-bottom"><span class="rating">★ 4.4</span><button class="details-btn" data-app="Arcade Rush">Details</button></div></div>
-      </article>
-    </div>
-<article class="app-card" data-name="Free Fire" data-category="Games">
-  <div class="app-icon orange">🔥</div>
-  <div class="app-info">
-    <h3>Free Fire</h3>
-    <p>लोकप्रिय बैटल रॉयल गेम</p>
-    <a class="details-btn"
-       href="https://play.google.com/store/search?q=Free%20Fire&c=apps"
-       target="_blank">
-      डाउनलोड करें
-    </a>
-  </div>
-</article>
-
-    <p class="empty-state" id="emptyState" hidden>No apps found. Try another search.</p>
-  </section>
-
-  <section class="submit-banner">
-    <div><span class="eyebrow">GROW WITH VANSH</span><h2>Have an app to share?</h2><p>Only list apps you own or have permission to distribute. Add verified download links before publishing.</p></div>
-    <a class="secondary-btn" href="mailto:hello@vanshappstore.example?subject=App%20listing%20request">Contact us</a>
-  </section>
+<div class="heading">
+<h2 id="heading">🔥 Trending Apps</h2>
+<span class="small" id="count"></span>
+</div>
+<div class="grid" id="apps"></div>
 </main>
 
-<footer><div class="footer-brand">VANSH App Store</div><p>Discover responsibly. Download only from trusted, official sources.</p><small>© <span id="year"></span> VANSH App Store</small></footer>
+<footer>
+<h3>⚡ VANSH APP STORE</h3>
+<p>Discover • Explore • Download</p>
+<p>© 2026 VANSH APP STORE</p>
+</footer>
 
-<dialog id="appDialog">
-  <button class="close-dialog" id="closeDialog" aria-label="Close">×</button>
-  <div class="dialog-icon">📱</div><span class="eyebrow blue">APP DETAILS</span>
-  <h2 id="dialogTitle">App name</h2><p id="dialogDescription"></p>
-  <p class="notice">Demo listing: add a verified official download link before making this app available.</p>
-  <button class="primary-btn full" id="dialogOk">Got it</button>
-</dialog>
-<script src="app.js"></script>
+<script>
+const data=[
+{name:"YouTube",icon:"▶️",cat:"Apps",desc:"Videos and entertainment",url:"https://play.google.com/store/apps/details?id=com.google.android.youtube",trend:true},
+{name:"WhatsApp",icon:"💬",cat:"Apps",desc:"Messaging and calls",url:"https://play.google.com/store/apps/details?id=com.whatsapp",trend:true},
+{name:"Instagram",icon:"📸",cat:"Apps",desc:"Photos and social media",url:"https://play.google.com/store/apps/details?id=com.instagram.android",trend:true},
+{name:"Google Maps",icon:"🗺️",cat:"Apps",desc:"Maps and navigation",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps"},
+{name:"Spotify",icon:"🎵",cat:"Apps",desc:"Music and podcasts",url:"https://play.google.com/store/apps/details?id=com.spotify.music"},
+{name:"Free Fire MAX",icon:"🎮",cat:"Games",desc:"Action battle game",url:"https://play.google.com/store/apps/details?id=com.dts.freefiremax",trend:true},
+{name:"Minecraft",icon:"⛏️",cat:"Games",desc:"Build and explore",url:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"},
+{name:"Subway Surfers",icon:"🏃",cat:"Games",desc:"Endless running game",url:"https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf"},
+{name:"Roblox",icon:"🧱",cat:"Games",desc:"Explore creative worlds",url:"https://play.google.com/store/apps/details?id=com.roblox.client"},
+{name:"Temple Run 2",icon:"🏃‍♂️",cat:"Games",desc:"Adventure running game",url:"https://play.google.com/store/apps/details?id=com.imangi.templerun2"}
+];
+
+let category="Trending";
+let favorites=JSON.parse(localStorage.getItem("vanshFav")||"[]");
+let history=JSON.parse(localStorage.getItem("vanshHistory")||"[]");
+
+function setCategory(c){
+category=c;
+document.getElementById("heading").textContent=
+c==="All"?"📱 All Apps":
+c==="Apps"?"📱 Applications":
+c==="Games"?"🎮 Popular Games":
+c==="Favorites"?"❤️ Favorites":
+c==="History"?"📥 Download History":"🔥 Trending Apps";
+render();
+}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=data.filter(a=>{
+let match=a.name.toLowerCase().includes(q);
+let cat=category==="All"||category==="Favorites"&&favorites.includes(a.name)||category==="History"&&history.includes(a.name)||category==="Apps"&&a.cat==="Apps"||category==="Games"&&a.cat==="Games"||category==="Trending"&&a.trend;
+return match&&cat;
+});
+document.getElementById("count").textContent=list.length+" items";
+document.getElementById("apps").innerHTML=list.map(a=>`
+<div class="card">
+<button class="heart" onclick="favorite('${a.name}')">${favorites.includes(a.name)?"❤️":"♡"}</button>
+<div class="appicon">${a.icon}</div>
+<h3>${a.name}</h3>
+<p>${a.desc}</p>
+<a class="download" href="${a.url}" target="_blank" rel="noopener" onclick="downloadApp('${a.name}')">DOWNLOAD ↗</a>
+</div>`).join("")||"<p>No apps found.</p>";
+}
+
+function favorite(n){
+favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];
+localStorage.setItem("vanshFav",JSON.stringify(favorites));
+render();
+}
+
+function downloadApp(n){
+history=[n,...history.filter(x=>x!==n)].slice(0,30);
+localStorage.setItem("vanshHistory",JSON.stringify(history));
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+localStorage.setItem("vanshDark",document.body.classList.contains("dark"));
+}
+if(localStorage.getItem("vanshDark")==="true"){
+document.body.classList.add("dark");
+}
+render();
+</script>
 </body>
 </html>

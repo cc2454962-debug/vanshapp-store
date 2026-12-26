@@ -1,0 +1,65 @@
+
+name: Build VANSH APP STORE APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Extract project ZIP
+        run: |
+          mkdir source
+          ZIP=$(find . -maxdepth 1 -name 'project-bolt*.zip' | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "Project ZIP not found"
+            exit 1
+          fi
+          unzip -q "$ZIP" -d source
+
+      - name: Install Capacitor
+        working-directory: source/project
+        run: |
+          npm install
+          npm install @capacitor/core@7 @capacitor/android@7
+          npm install -D @capacitor/cli@7
+
+      - name: Configure Android
+        working-directory: source/project
+        run: |
+          echo '{"appId":"com.vansh.appstore","appName":"VANSH APP STORE","webDir":"dist"}' > capacitor.config.json
+          npm run build
+          npx cap add android
+
+      - name: Build APK
+        working-directory: source/project/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VANSH-APP-STORE-APK
+          path: source/project/android/app/build/outputs/apk/debug/app-debug.apk
